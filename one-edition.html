@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta content="width=device-width, initial-scale=1.0" name="viewport" />
+<title>원에디션 강남 | ONE EDITION GANGNAM</title>
+<!-- 폰트: Noto Serif KR (명조체/제목용), Noto Sans KR (고딕체/본문용) -->
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+<link
+	href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap"
+	rel="stylesheet" />
+<!-- 아이콘 -->
+<link
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+	rel="stylesheet" />
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            white: '#FFFFFF',
+                            bg: '#FCFCFC', // 아주 옅은 오프화이트
+                            beige: '#EBE7E0', gold: '#C5A880', golddark: '#8C7355',
+                            beigedark: '#D9D2C5',
+                            silver: '#F3F4F6',
+                            silverdark: '#9CA3AF',
+                            textmain: '#1C1C1C',
+                            textsub: '#525252'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+body {
+	background-color: #FCFCFC;
+	color: #1C1C1C;
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
+}
+
+/
+텍스트 드래그 색상 미니멀하게 변경 /
+        ::selection {
+	background: #EBE7E0;
+	color: #1C1C1C;
+}
+
+/
+스크롤 애니메이션 클래스 /
+        .fade-up {
+	opacity: 0;
+	transform: translateY(40px);
+	transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform
+		1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.fade-up.visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/
+딜레이 유틸리티 /
+        .delay-100 {
+	transition-delay: 100ms;
+}
+
+.delay-200 {
+	transition-delay: 200ms;
+}
+
+.delay-300 {
+	transition-delay: 300ms;
+}
+
+.delay-400 {
+	transition-delay: 400ms;
+}
+
+/
+얇은 라인 디자인 /
+        .hairline {
+	height: 1px;
+	background-color: #E5E5E5;
+	width: 100%;
+}
+</style>
+<style>
+.eyebrow {
+	font-size: 11px;
+	letter-spacing: .23em;
+	color: #8c7355;
+	margin-bottom: 14px
+}
+
+.location-panel {
+	background: #f2efe9;
+	border: 1px solid #e5dfd5;
+	padding: clamp(18px, 4vw, 44px)
+}
+
+.location-heading h3 {
+	font-family: "Noto Serif KR", serif;
+	font-size: clamp(20px, 3vw, 30px);
+	margin-bottom: 20px
+}
+
+.location-panel svg {
+	max-width: 720px;
+	margin: auto
+}
+
+.map-note {
+	font-size: 12px;
+	color: #666;
+	margin: 12px 0
+}
+
+.map-link {
+	display: inline-block;
+	border-bottom: 1px solid #8c7355;
+	padding: 8px 0;
+	font-size: 14px
+}
+
+.location-cards {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1px;
+	background: #e5dfd5;
+	border: 1px solid #e5dfd5
+}
+
+.location-cards article {
+	background: white;
+	padding: 24px 16px
+}
+
+.location-cards i {
+	color: #8c7355;
+	font-size: 24px;
+	margin-bottom: 16px
+}
+
+.location-cards small {
+	display: block;
+	color: #8c7355;
+	letter-spacing: .15em;
+	font-size: 10px
+}
+
+.location-cards h3 {
+	font-family: "Noto Serif KR", serif;
+	font-size: 20px;
+	margin: 8px 0
+}
+
+.location-cards p {
+	font-size: 13px;
+	color: #555
+}
+
+.unit-tabs {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	margin-bottom: 24px
+}
+
+.unit-tabs button {
+	border: 1px solid #d9d2c5;
+	padding: 12px 22px;
+	background: white
+}
+
+.unit-tabs button[aria-pressed=true] {
+	background: #292724;
+	color: white
+}
+
+.unit-layout {
+	display: grid;
+	grid-template-columns: 1.3fr 1fr;
+	border: 1px solid #e5dfd5;
+	background: white
+}
+
+.plan-stage {
+	min-height: 340px;
+	background: #f3f1ed;
+	display: grid;
+	place-items: center;
+	position: relative;
+	padding: 24px
+}
+
+.plan-stage img {
+	max-height: 520px;
+	max-width: 100%;
+	object-fit: contain
+}
+
+.plan-stage [hidden] {
+	display: none !important
+}
+
+#plan-empty {
+	text-align: center;
+	color: #8c7355
+}
+
+#plan-empty p {
+	margin-top: 12px
+}
+
+#plan-zoom {
+	position: absolute;
+	bottom: 12px;
+	right: 12px;
+	background: white;
+	padding: 10px;
+	border: 1px solid #ddd
+}
+
+.unit-details {
+	padding: clamp(24px, 4vw, 48px)
+}
+
+#unit-spec div {
+	display: flex;
+	justify-content: space-between;
+	border-bottom: 1px solid #eee;
+	padding: 13px 0;
+	font-size: 14px
+}
+
+#unit-spec dt {
+	color: #666
+}
+
+dialog {
+	max-width: 95vw;
+	max-height: 95vh;
+	padding: 16px;
+	background: white
+}
+
+dialog::backdrop {
+	background: #000b
+}
+
+dialog img {
+	max-height: 80vh;
+	max-width: 88vw
+}
+
+#plan-close {
+	display: block;
+	margin-left: auto;
+	padding: 10px
+}
+
+section {
+	scroll-margin-top: 80px
+}
+
+@media ( max-width :640px) {
+	.unit-layout {
+		grid-template-columns: 1fr
+	}
+	.location-cards article {
+		padding: 16px 8px
+	}
+	.location-cards h3 {
+		font-size: 15px
+	}
+	.location-cards p {
+		font-size: 11px
+	}
+	.plan-stage {
+		min-height: 240px
+	}
+}
+
+@media ( prefers-reduced-motion :reduce) {
+	.fade-up {
+		opacity: 1;
+		transform: none;
+		transition: none
+	}
+}
+</style>
+<style>
+.category-tabs {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-bottom: 24px;
+	border: 1px solid #d9d2c5
+}
+
+.category-tabs button {
+	padding: 22px 10px;
+	background: white;
+	color: #292724;
+	text-align: center
+}
+
+.category-tabs button+button {
+	border-left: 1px solid #d9d2c5
+}
+
+.category-tabs small {
+	display: block;
+	font-size: 10px;
+	letter-spacing: .18em;
+	color: #8c7355;
+	margin-bottom: 7px
+}
+
+.category-tabs strong {
+	font-family: "Noto Serif KR", serif;
+	font-size: clamp(17px, 2.5vw, 24px);
+	font-weight: 400
+}
+
+.category-tabs button[aria-pressed=true] {
+	background: #292724;
+	color: white
+}
+
+.category-tabs button[aria-pressed=true] small {
+	color: #c5a880
+}
+
+.unit-tabs {
+	justify-content: center
+}
+
+.unit-tabs button[aria-pressed=true] {
+	background: #ebe7e0;
+	color: #292724;
+	border-color: #8c7355
+}
+
+.category-tabs button:focus-visible, .unit-tabs button:focus-visible {
+	outline: 2px solid #8c7355;
+	outline-offset: 3px
+}
+</style>
+<style>
+:root {
+	--gold: #c5a880;
+	--bronze: #8c7355;
+	--ink: #1c1c1c
+}
+
+.fade-up {
+	transform: translateY(20px);
+	transition-duration: .7s
+}
+
+.fade-up.visible {
+	transform: none
+}
+
+section p.text-sm {
+	font-size: 15px;
+	line-height: 1.85
+}
+
+.eyebrow {
+	font-size: 12px
+}
+
+.editorial-hero {
+	background: #f8f7f4
+}
+
+.hero-title {
+	font-size: clamp(34px, 4.2vw, 62px);
+	line-height: 1.35
+}
+
+.hero-facts {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	border-top: 1px solid #d9d2c5;
+	margin-top: 55px;
+	padding-top: 25px;
+	gap: 15px
+}
+
+.hero-facts strong {
+	display: block;
+	font: 400 clamp(24px, 3vw, 40px) 'Noto Serif KR', serif;
+	color: var(--bronze)
+}
+
+.hero-facts span {
+	font-size: 13px;
+	color: #555
+}
+
+.editorial-link, .land-link {
+	display: inline-block;
+	margin-top: 24px;
+	border-bottom: 1px solid currentColor;
+	padding: 10px 0;
+	font-size: 13px;
+	letter-spacing: .08em;
+	color: var(--bronze)
+}
+
+.desktop-nav {
+	gap: clamp(12px, 1.5vw, 26px)
+}
+
+.editorial-nav {
+	font-size: 12px;
+	white-space: nowrap
+}
+
+.editorial-nav.active {
+	color: var(--bronze);
+	text-decoration: underline;
+	text-underline-offset: 6px
+}
+
+.nav-ko {
+	display: none
+}
+
+#mobile-menu .editorial-nav {
+	display: flex;
+	justify-content: space-between;
+	padding: 13px;
+	border-bottom: 1px solid #eee;
+	font-size: 14px
+}
+
+#mobile-menu .nav-ko {
+	display: inline;
+	color: #666
+}
+
+header>div:first-child {
+	transition: height .25s
+}
+
+header.compact>div:first-child {
+	height: 64px
+}
+
+.land-section {
+	background: #1c1c1c;
+	color: #fff
+}
+
+.land-section .eyebrow, .land-section output, .land-section .land-link {
+	color: var(--gold)
+}
+
+.land-muted {
+	color: #c6c1b8;
+	font-size: 15px;
+	line-height: 1.8
+}
+
+.share-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 18px
+}
+
+.share-item {
+	border-top: 1px solid #555;
+	padding: 20px 0;
+	color: #bdbab5
+}
+
+.share-item.own {
+	color: var(--gold);
+	border-color: var(--gold)
+}
+
+.share-item span {
+	font-size: 13px
+}
+
+.share-item strong {
+	display: block;
+	font: 400 48px 'Noto Serif KR', serif;
+	margin: 12px 0
+}
+
+.share-item small {
+	font-size: 18px
+}
+
+.share-tiles {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 4px;
+	max-width: 150px;
+	min-height: 70px;
+	align-content: start
+}
+
+.share-tiles i {
+	aspect-ratio: 1;
+	background: #777
+}
+
+.own .share-tiles i {
+	background: var(--gold)
+}
+
+.land-highlight {
+	text-align: center;
+	border-block: 1px solid #48443e;
+	padding: 28px;
+	margin: 28px 0 60px
+}
+
+.land-highlight strong {
+	display: block;
+	font: 400 64px 'Noto Serif KR', serif;
+	color: var(--gold)
+}
+
+.land-highlight span {
+	font-size: 14px;
+	color: #c6c1b8
+}
+
+.benefit-grid, .land-tools {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 24px
+}
+
+.land-benefit {
+	border-top: 1px solid #75644e;
+	padding: 22px 0
+}
+
+.land-num {
+	float: right;
+	color: var(--gold);
+	font: 400 32px 'Noto Serif KR', serif
+}
+
+.land-benefit h3, .land-tool h3 {
+	font: 400 23px 'Noto Serif KR', serif;
+	margin-bottom: 14px
+}
+
+.land-benefit>p:last-child, .land-time p {
+	color: #d0cbc3;
+	font-size: 15px;
+	line-height: 1.85
+}
+
+.land-tools {
+	margin-top: 48px
+}
+
+.land-tool {
+	background: #292724;
+	border: 1px solid #51483b;
+	padding: clamp(18px, 3vw, 32px)
+}
+
+.land-tool label {
+	display: block;
+	margin: 18px 0 8px;
+	font-size: 14px
+}
+
+.land-tool output {
+	float: right
+}
+
+.land-tool input, .land-tool select {
+	width: 100%;
+	accent-color: var(--gold)
+}
+
+.land-tool input[type=number], .land-tool select {
+	background: #1c1c1c;
+	color: white;
+	border: 1px solid #75644e;
+	padding: 12px
+}
+
+.land-results {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	border-top: 1px solid #555;
+	margin-top: 25px;
+	padding-top: 20px
+}
+
+.land-results small {
+	display: block;
+	color: #ccc
+}
+
+.land-results strong {
+	display: block;
+	color: var(--gold);
+	font-size: clamp(19px, 2.5vw, 28px);
+	margin-top: 8px
+}
+
+.land-note {
+	font-size: 12px;
+	line-height: 1.7;
+	color: #bdb8af;
+	margin-top: 14px
+}
+
+.scenario-row {
+	margin: 14px 0;
+	font-size: 13px
+}
+
+.scenario-row>div:first-child {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px
+}
+
+.scenario-track {
+	height: 10px;
+	background: #48443e;
+	margin-top: 6px
+}
+
+.scenario-track i {
+	display: block;
+	height: 100%;
+	background: #aaa;
+	transition: width .2s
+}
+
+.scenario-row.own i {
+	background: var(--gold)
+}
+
+.land-time {
+	border-top: 1px solid #555;
+	margin-top: 40px;
+	padding-top: 30px
+}
+
+.land-time h4 {
+	color: var(--gold);
+	margin-bottom: 8px
+}
+
+.brand-editorial-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 40px
+}
+
+.brand-editorial-grid .brand-card:nth-child(even) {
+	margin-top: 35px
+}
+
+.brand-card>div:first-child {
+	height: auto;
+	aspect-ratio: 4/3
+}
+
+.brand-card .brand-drawer-content p {
+	font-size: 15px
+}
+
+.amenity-editorial-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px
+}
+
+.amenity-editorial-grid>div:first-child {
+	grid-column: 1/-1
+}
+
+.amenity-editorial-grid>div:first-child>div:first-child {
+	aspect-ratio: 16/7
+}
+
+.amenity-editorial-grid>div {
+	margin-top: 0
+}
+
+.category-tabs button .unit-count {
+	display: block;
+	font-size: 12px;
+	margin-top: 8px
+}
+
+.unit-tabs button {
+	flex: 1;
+	min-width: 100px
+}
+
+.unit-tabs button img {
+	width: 100%;
+	height: 65px;
+	object-fit: contain;
+	margin-bottom: 8px
+}
+
+.unit-tabs button img[hidden] {
+	display: none
+}
+
+.unit-tabs button span {
+	display: block
+}
+
+.unit-details #unit-spec div:nth-child(2), .unit-details #unit-spec div:nth-child(7),
+	.unit-details #unit-spec div:nth-child(8) {
+	font-weight: 500;
+	font-size: 16px
+}
+
+.plan-stage img:not([hidden]) {
+	animation: plan-in .35s ease
+}
+
+@
+keyframes plan-in {
+	from {opacity: .2
+}
+
+to {
+	opacity: 1
+}
+
+}
+@media ( max-width :640px) {
+	.share-grid {
+		grid-template-columns: repeat(2, 1fr)
+	}
+	.benefit-grid, .land-tools, .brand-editorial-grid,
+		.amenity-editorial-grid {
+		grid-template-columns: 1fr
+	}
+	.brand-editorial-grid .brand-card:nth-child(even) {
+		margin-top: 0
+	}
+	.hero-facts span {
+		font-size: 11px
+	}
+	.unit-tabs button {
+		flex: 1 1 40%
+	}
+	.land-results {
+		grid-template-columns: 1fr 1fr
+	}
+	.editorial-hero {
+		padding-top: 45px
+	}
+}
+
+@media ( prefers-reduced-motion :reduce) {
+	.fade-up, .plan-stage img, .scenario-track i {
+		animation: none !important;
+		transition: none !important;
+		transform: none !important;
+		opacity: 1 !important
+	}
+}
+</style>
+<style>
+header .desktop-nav {
+	display: none;
+	align-items: center;
+	gap: clamp(12px, 1.5vw, 26px)
+}
+
+#menu-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px
+}
+
+#mobile-menu[hidden] {
+	display: none !important
+}
+
+#mobile-menu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 100%;
+	background: white;
+	max-height: calc(100dvh - 80px);
+	overflow-y: auto;
+	box-shadow: 0 12px 24px #0001
+}
+
+@media ( min-width :1024px) {
+	header .desktop-nav {
+		display: flex
+	}
+	#menu-btn, #mobile-menu {
+		display: none !important
+	}
+}
+</style>
+<style id="land-contrast-fix">
+#land-value.land-section {
+	background: #1c1c1c !important;
+	color: #f5f2ed !important;
+}
+
+#land-value h2, #land-value h3 {
+	color: #ffffff !important;
+}
+
+#land-value .land-tool {
+	background: #292724;
+	color: #e5e0d8;
+	color-scheme: dark;
+}
+
+#land-value .land-tool label, #land-value .scenario-row span {
+	color: #e5e0d8 !important;
+}
+
+#land-value .eyebrow, #land-value output, #land-value .land-results strong,
+	#land-value .scenario-row.own strong {
+	color: #d4b88f !important;
+}
+
+#land-value .scenario-row strong {
+	color: #f5f2ed;
+}
+
+#land-value .scenario-row small, #land-value .land-note, #land-value .land-muted,
+	#land-value .land-results small {
+	color: #c9c4bc !important;
+}
+
+#land-value .land-tool input[type=number], #land-value .land-tool select,
+	#land-value .land-tool option {
+	color: #ffffff;
+	background: #1c1c1c;
+}
+
+#land-value .land-tool :focus-visible {
+	outline: 2px solid #d4b88f;
+	outline-offset: 3px;
+}
+</style>
+</head>
+<body class="pt-20">
+	<!-- Header & Mobile Menu -->
+	<header
+		class="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-200">
+		<div
+			class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between bg-white relative z-50">
+			<!-- 로고 -->
+			<a class="font-serif text-xl font-bold tracking-widest text-gray-900"
+				href="#heritage"> ONE EDITION GANGNAM </a>
+			<!-- 데스크톱 메뉴 -->
+			<nav class="desktop-nav hidden lg:flex items-center">
+				<a class="mobile-link editorial-nav" href="#heritage">HERITAGE<span
+					class="nav-ko">건축</span></a><a class="mobile-link editorial-nav"
+					href="#infrastructure">LOCATION<span class="nav-ko">입지</span></a><a
+					class="mobile-link editorial-nav" href="#land-value">LAND VALUE<span
+					class="nav-ko">대지지분</span></a><a class="mobile-link editorial-nav"
+					href="#floorplan">FLOOR PLAN<span class="nav-ko">매물</span></a><a
+					class="mobile-link editorial-nav" href="#brands">BRANDS<span
+					class="nav-ko">브랜드</span></a><a class="mobile-link editorial-nav"
+					href="#amenities">AMENITIES<span class="nav-ko">라이프스타일</span></a><a
+					class="mobile-link editorial-nav" href="#investment">VALUE<span
+					class="nav-ko">가치</span></a>
+			</nav>
+			<!-- 모바일 햄버거 버튼 -->
+			<button aria-expanded="false" aria-label="메뉴 열기"
+				class="lg:hidden text-2xl p - 2" id="menu-btn" type="button"
+				aria-controls="mobile-menu">
+				<i class="fa-solid fa-bars" id="menu-icon"></i>
+			</button>
+		</div>
+		<!-- 모바일 드롭다운 메뉴 -->
+		<div
+			class="hidden lg:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 px-6 py-4 text-center"
+			id="mobile-menu" hidden>
+			<a class="mobile-link editorial-nav" href="#heritage">HERITAGE<span
+				class="nav-ko">건축</span></a><a class="mobile-link editorial-nav"
+				href="#infrastructure">LOCATION<span class="nav-ko">입지</span></a><a
+				class="mobile-link editorial-nav" href="#land-value">LAND VALUE<span
+				class="nav-ko">대지지분</span></a><a class="mobile-link editorial-nav"
+				href="#floorplan">FLOOR PLAN<span class="nav-ko">매물</span></a><a
+				class="mobile-link editorial-nav" href="#brands">BRANDS<span
+				class="nav-ko">브랜드</span></a><a class="mobile-link editorial-nav"
+				href="#amenities">AMENITIES<span class="nav-ko">라이프스타일</span></a><a
+				class="mobile-link editorial-nav" href="#investment">VALUE<span
+				class="nav-ko">가치</span></a>
+		</div>
+	</header>
+	<section class="py-20 md:py-32 bg-white editorial-hero" id="heritage">
+		<div class="max-w-7xl mx-auto px-6 md:px-12">
+			<div
+				class="grid grid-cols-1 md:grid-cols-12 gap-16 md:gap-8 items-center">
+				<!-- 텍스트 영역 (여백 강조) -->
+				<div class="md:col-span-5 md:col-start-2 fade-up">
+					<p
+						class="font-sans text-xs tracking-[0.3em] text-brand-golddark uppercase mb-6">Heritage</p>
+					<h1 class="font-serif hero-title font-light mb-8">
+						강남의 중심.<br />입지의 가치.
+					</h1>
+					<div class="hairline mb-8 w-12"></div>
+					<p
+						class="font-sans font-light text-brand-textsub leading-loose text-sm mb-6">
+						주요 기업과 글로벌 리더들의 시선이 모이는 <strong>강남의 비즈니스 거점</strong>. 입지적 희소성을
+						바탕으로 <strong>프라이빗 헤리티지</strong>가 완성됩니다.
+					</p>
+					<p
+						class="font-sans font-light text-brand-textsub leading-loose text-sm">
+						복잡한 도심 속에서 프라이버시를 고려한 공간, 시대를 초월하는 미니멀리즘 건축 미학. 강남 최중심이라는 타이틀을 넘어
+						당신만의 고요한 성소가 완성됩니다.</p>
+					<a class="editorial-link" href="#land-value">DISCOVER THE
+						RESIDENCE ↓</a>
+				</div>
+				<!-- 미니멀 이미지 영역 -->
+				<div class="md:col-span-5 md:col-start-8 fade-up delay-200">
+					<div class="relative w-full aspect-[4/5] bg-brand-silver">
+						<img alt="하이엔드 레지던스 헤리티지" class="w-full h-full object-cover"
+							decoding="async" src="./img/1.building.png" />
+						<div
+							class="absolute -bottom-6 -left-6 w-24 h-24 bg-brand-beige -z-10"></div>
+					</div>
+				</div>
+			</div>
+			<div class="hero-facts">
+				<div>
+					<strong>9호선</strong><span>언주역 · 선정릉역 생활권</span>
+				</div>
+				<div>
+					<strong>4–7평</strong><span>대지지분 제시 사례</span>
+				</div>
+				<div>
+					<strong>5개</strong><span>현재 안내 매물</span>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="py-20 md:py-32 bg-white border-y border-brand-silver"
+		id="infrastructure">
+		<div class="max-w-6xl mx-auto px-6 md:px-12">
+			<div
+				class="flex flex-col md:flex-row justify-between items-start md:items-end mb-20 fade-up">
+				<div>
+					<p
+						class="font-sans text-xs tracking-[0.3em] text-brand-golddark uppercase mb-4">Surrounding
+						Infrastructure</p>
+					<h2
+						class="font-serif text-3xl md:text-4xl font-light leading-tight">
+						강남의 인프라를<br />정원으로 두다
+					</h2>
+				</div>
+				<div
+					class="mt-8 md:mt-0 font-sans font-light text-sm text-brand-textsub text-right">
+					걸어서 누리는 최정상급 인프라</div>
+			</div>
+			<div class="location-panel fade-up mb-16">
+				<div class="location-heading">
+					<p class="eyebrow">GANGNAM CONNECTIVITY</p>
+					<h3>교통과 업무의 중심을 잇는 입지</h3>
+				</div>
+				<svg aria-label="언주역, 선정릉역, 원에디션 강남과 센터필드의 관계 개념도" role="img"
+					style="width: 100%; height: auto; display: block"
+					viewbox="0 0 360 300">
+					<rect fill="#f2efe9" height="300" width="360"></rect>
+					<path d="M0 90H360 M180 0V300 M0 245H360" stroke="white"
+						stroke-width="24"></path>
+					<path d="M0 90H360" stroke="#b39a60" stroke-dasharray="6 4"
+						stroke-width="3"></path>
+					<path d="M180 103V245" stroke="#8c7355" stroke-dasharray="5 5"
+						stroke-width="2"></path>
+					<g fill="#8c7355" stroke="white" stroke-width="2">
+					<circle cx="42" cy="90" r="8"></circle>
+					<circle cx="318" cy="90" r="8"></circle>
+					<circle cx="180" cy="245" r="8"></circle></g>
+					<g fill="#333" font-size="12" text-anchor="middle">
+					<text x="42" y="115">언주역</text>
+					<text x="318" y="115">선정릉역</text>
+					<text x="180" y="270">센터필드 사거리 일대</text>
+					<text x="45" y="75">봉은사로 · 9호선</text>
+					<text x="207" y="166">언주로</text>
+					<text x="45" y="230">테헤란로</text></g>
+					<rect fill="#292724" height="42" rx="2" width="142" x="109" y="24"></rect>
+					<text fill="#fff" font-size="11" text-anchor="middle" x="180"
+						y="42">ONE EDITION</text>
+					<text fill="#e5d5bd" font-size="11" text-anchor="middle" x="180"
+						y="57">원에디션 강남</text>
+					<path d="M180 66V78" stroke="#292724"></path>
+					<circle cx="180" cy="90" fill="#292724" r="12" stroke="#c5a880"
+						stroke-width="3"></circle></svg>
+				<p class="map-note">입지 관계 개념도 · 실제 축척 및 도보 거리와 다릅니다.</p>
+				<a class="map-link" href="https://map.naver.com/p/search/원에디션%20강남"
+					rel="noopener noreferrer" target="_blank">네이버 지도에서 실제 위치 확인 ↗</a>
+			</div>
+			<div class="location-cards fade-up mb-16">
+				<article>
+					<i class="fa-solid fa-train-subway"></i><small>TRANSIT</small>
+					<h3>9호선 생활권</h3>
+					<p>언주역 · 선정릉역</p>
+				</article>
+				<article>
+					<i class="fa-solid fa-building"></i><small>BUSINESS</small>
+					<h3>센터필드</h3>
+					<p>테헤란로 업무지구</p>
+				</article>
+				<article>
+					<i class="fa-solid fa-hospital"></i><small>MEDICAL</small>
+					<h3>강남 차병원</h3>
+					<p>인근 의료 인프라</p>
+				</article>
+			</div>
+			<div class="space-y-12">
+				<!-- 리스트 1 -->
+				<div
+					class="flex flex-col md:flex-row items-baseline border-b border-brand-silver pb-12 fade-up">
+					<div class="w-full md:w-1/3 mb-4 md:mb-0">
+						<span class="font-serif text-3xl font-light text-brand-beige mr-4">01</span>
+						<h4 class="font-serif text-xl text-brand-textmain inline-block">9호선
+							역세권</h4>
+					</div>
+					<div class="w-full md:w-2/3 md:pl-12">
+						<p class="font-sans font-light text-brand-textsub leading-relaxed">
+							도보 거리에 지하철 9호선 언주역이 위치해 강남을 관통하는 쾌속 교통망을 누릴 수 있습니다. 테헤란로 비즈니스 지구는
+							물론 여의도, 고속터미널 등 서울 주요 거점으로 빠르고 여유롭게 이동할 수 있는 최상의 교통 입지를 자랑합니다.</p>
+					</div>
+				</div>
+				<!-- 리스트 2 -->
+				<div
+					class="flex flex-col md:flex-row items-baseline border-b border-brand-silver pb-12 fade-up delay-100">
+					<div class="w-full md:w-1/3 mb-4 md:mb-0">
+						<span class="font-serif text-3xl font-light text-brand-beige mr-4">02</span>
+						<h4 class="font-serif text-xl text-brand-textmain inline-block">강남
+							차병원 의료권</h4>
+					</div>
+					<div class="w-full md:w-2/3 md:pl-12">
+						<p class="font-sans font-light text-brand-textsub leading-relaxed">
+							국내 최고 수준의 의료 서비스를 제공하는 강남 차병원이 바로 인접해 있어, 언제든 신속하고 수준 높은 의료 케어를
+							받을 수 있는 '메디세권' 프리미엄을 갖췄습니다.</p>
+					</div>
+				</div>
+				<!-- 리스트 3 -->
+				<div
+					class="flex flex-col md:flex-row items-baseline border-b border-brand-silver pb-12 fade-up delay-200">
+					<div class="w-full md:w-1/3 mb-4 md:mb-0">
+						<span class="font-serif text-3xl font-light text-brand-beige mr-4">03</span>
+						<h4 class="font-serif text-xl text-brand-textmain inline-block">대형
+							오피스 타운</h4>
+					</div>
+					<div class="w-full md:w-2/3 md:pl-12">
+						<p class="font-sans font-light text-brand-textsub leading-relaxed">
+							테헤란로를 비롯한 강남 주요 대형 오피스 타운과 인접하여, 불필요한 이동 시간을 혁신적으로 줄이는 완벽한 직주근접의
+							라이프를 선사합니다.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="land-section py-20 md:py-32" id="land-value">
+		<div class="max-w-6xl mx-auto px-6 md:px-12">
+			<div class="text-center mb-16">
+				<p class="eyebrow">03 — THE INTRINSIC VALUE</p>
+				<h2 class="font-serif text-3xl md:text-5xl leading-relaxed">
+					건축의 가치를 넘어,<br />토지의 가치를 소유하다.
+				</h2>
+				<p class="land-muted mt-6">같은 강남의 하이엔드 주거 공간이라도 소유하는 토지의 크기는
+					다릅니다.</p>
+			</div>
+			<div class="share-grid">
+				<div class="share-item">
+					<span>타 하이엔드 비교 예시</span><strong>2<small>평</small></strong>
+					<div aria-hidden="true" class="share-tiles">
+						<i></i><i></i>
+					</div>
+				</div>
+				<div class="share-item">
+					<span>타 하이엔드 비교 예시</span><strong>3<small>평</small></strong>
+					<div aria-hidden="true" class="share-tiles">
+						<i></i><i></i><i></i>
+					</div>
+				</div>
+				<div class="share-item own">
+					<span>원에디션 강남</span><strong>4<small>평</small></strong>
+					<div aria-hidden="true" class="share-tiles">
+						<i></i><i></i><i></i><i></i>
+					</div>
+				</div>
+				<div class="share-item own">
+					<span>원에디션 강남</span><strong>7<small>평</small></strong>
+					<div aria-hidden="true" class="share-tiles">
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+					</div>
+				</div>
+			</div>
+			<div class="land-highlight">
+				<span>제시 사례 중 최대 차이</span><strong>3.5×</strong><span>7평과 2평
+					비교 기준</span>
+			</div>
+			<div class="land-benefits">
+				<p class="eyebrow">THE POWER OF LAND</p>
+				<h3 class="font-serif text-3xl mb-8">대지지분이 중요한 네 가지 이유</h3>
+				<div class="benefit-grid">
+					<article class="land-benefit">
+						<span class="land-num">01</span>
+						<p class="eyebrow">ASSET PRESERVATION</p>
+						<h3>장기적인 자산 가치</h3>
+						<p>건축물은 노후화되지만 토지는 물리적으로 감가상각되지 않습니다. 대지지분은 장기적인 자산 가치를 검토하는
+							중요한 요소입니다.</p>
+					</article>
+					<article class="land-benefit">
+						<span class="land-num">02</span>
+						<p class="eyebrow">LAND APPRECIATION</p>
+						<h3>토지 가치 변동의 영향</h3>
+						<p>같은 평당 토지 단가가 상승하면 지분 면적이 클수록 환산액 증가분도 커집니다. 하락 시 감소분도 커집니다.</p>
+					</article>
+					<article class="land-benefit">
+						<span class="land-num">03</span>
+						<p class="eyebrow">FUTURE DEVELOPMENT</p>
+						<h3>미래 개발 잠재력</h3>
+						<p>재건축·재개발 추진 시 대지지분은 종전자산 평가와 사업성을 검토하는 요소 중 하나입니다. 사업 가능성과
+							분담금은 별도 검토가 필요합니다.</p>
+					</article>
+					<article class="land-benefit">
+						<span class="land-num">04</span>
+						<p class="eyebrow">IRREPLACEABLE VALUE</p>
+						<h3>대체하기 어려운 희소성</h3>
+						<p>가구와 인테리어는 교체할 수 있지만 준공된 건물의 대지지분은 개별 소유자가 임의로 늘리기 어렵습니다.</p>
+					</article>
+				</div>
+			</div>
+			<div class="land-tools">
+				<article class="land-tool">
+					<p class="eyebrow">LAND VALUE ESTIMATOR</p>
+					<h3>대지지분 가치 분석</h3>
+					<label for="land-area">대지지분 (평)</label><select id="land-area"><option
+							value="4">4평</option>
+						<option value="7">7평</option></select><label for="land-price">토지 평당
+						단가 가정 <output id="land-price-out">3.0억 원</output>
+					</label><input id="land-price" max="5" min="1" step="0.1" type="range"
+						value="3" /><label for="sale-price">매입 가격 예시 (억 원)</label><input
+						id="sale-price" min="0.1" step="0.1" type="number" value="12" />
+					<div aria-live="polite" class="land-results">
+						<div>
+							<small>단순 환산 토지 가치</small><strong id="land-result">12억 원</strong>
+						</div>
+						<div>
+							<small>매입가 대비 환산액</small><strong id="land-ratio">100%</strong>
+						</div>
+					</div>
+					<p class="land-note">실제 매물 가격이 아닌 계산 예시입니다.</p>
+				</article>
+				<article class="land-tool">
+					<p class="eyebrow">LAND PRICE SCENARIO</p>
+					<h3>토지 단가 변동 시뮬레이션</h3>
+					<p class="land-muted">기준 단가: 평당 3억 원 (가정)</p>
+					<label for="future-price">변동 후 단가 <output id="future-out">4.0억
+							원</output></label><input id="future-price" max="6" min="1" step="0.1" type="range"
+						value="4" />
+					<div aria-live="polite" id="scenario-rows"></div>
+					<p class="land-note">단가 상승·하락에 따른 지분 환산액의 차이입니다.</p>
+				</article>
+			</div>
+			<div class="land-time">
+				<p class="eyebrow">TIMELESS VALUE</p>
+				<h3 class="font-serif text-2xl mb-5">시간의 흐름과 부동산의 가치</h3>
+				<div class="benefit-grid">
+					<article>
+						<h4>건축물</h4>
+						<p>노후화와 유지보수 비용이 발생할 수 있습니다.</p>
+					</article>
+					<article>
+						<h4>토지</h4>
+						<p>물리적 노후화와 별개로 입지, 수요, 규제 등에 따라 가격이 상승하거나 하락합니다.</p>
+					</article>
+				</div>
+			</div>
+			<p class="land-note mt-8">※ 대지지분 수치는 제공된 비교 예시이며 등기 자료 및 비교 대상
+				확인이 필요합니다. 토지 단가는 검증된 감정평가액이 아닙니다. 단순 환산액은 실제 거래가격, 독립적인 토지 처분 가능액
+				또는 투자 수익을 의미하지 않습니다.</p>
+			<a class="land-link" href="#floorplan">현재 안내 매물 확인하기 ↓</a>
+		</div>
+	</section>
+	<section
+		class="py-20 md:py-32 bg-brand-bg border-y border-brand-silver"
+		id="floorplan">
+		<div class="max-w-6xl mx-auto px-6 md:px-12">
+			<div class="text-center mb-12">
+				<p class="eyebrow">PRIVATE RESIDENCE COLLECTION</p>
+				<h2 class="font-serif text-3xl md:text-4xl font-light">공간의 가치를
+					확인하다</h2>
+				<p class="mt-4 text-sm text-brand-textsub">매물별 평면도 및 세부 정보</p>
+			</div>
+			<div aria-label="상품 유형 선택" class="category-tabs" id="category-tabs"
+				role="group"></div>
+			<div aria-label="매물 선택" class="unit-tabs" id="unit-tabs" role="group"></div>
+			<div class="unit-layout">
+				<div class="plan-stage">
+					<img alt="선택 매물 평면도" hidden="" id="plan-image" />
+					<div id="plan-empty">
+						<i class="fa-regular fa-image text-3xl"></i>
+						<p>평면도 등록 예정</p>
+					</div>
+					<button hidden="" id="plan-zoom" type="button">평면도 확대 ↗</button>
+				</div>
+				<div class="unit-details">
+					<p class="eyebrow">SELECTED RESIDENCE</p>
+					<h3 class="font-serif text-3xl mb-6" id="unit-name"></h3>
+					<dl id="unit-spec"></dl>
+				</div>
+			</div>
+		</div>
+	</section>
+	<dialog id="plan-dialog">
+	<button aria-label="닫기" id="plan-close" type="button">닫기 ×</button>
+	<img alt="확대 평면도" id="plan-large" /></dialog>
+	<!-- 시그니처 가구/가전 브랜드 섹션 -->
+
+	<section
+		class="py-20 md:py-32 bg-brand-bg border-t border-brand-silver"
+		id="brands">
+		<div class="max-w-7xl mx-auto px-6 md:px-12">
+			<div class="text-center mb-12 md:mb-20 fade-up">
+				<p
+					class="font-sans text-xs tracking-[0.3em] text-brand-golddark uppercase mb-4">Masterpiece
+					Curation</p>
+				<h2 class="font-serif text-3xl md:text-4xl font-light leading-snug">
+					최고급 빌트인<br /> 글로벌 명품 가구 &amp; 가전
+				</h2>
+				<p
+					class="font-sans font-light text-brand-textsub text-sm mt-6 max-w-2xl mx-auto leading-relaxed">
+					세계 최정상 하이엔드 브랜드의 철학과 미학을 담아, 매일 머무는 모든 공간을 작품으로 완성합니다.</p>
+			</div>
+			<!-- 브랜드 Grid (모바일 1열 / 태블릿 2열 / 데스크탑 4열) -->
+			<div class="brand-editorial-grid">
+				<!-- Brand 1: SieMatic -->
+				<div
+					class="brand-card bg-white flex flex-col justify-between transition-all duration-500 fade-up overflow-hidden cursor-pointer group">
+					<div class="w-full h-48 bg-brand-silver overflow-hidden">
+						<img alt="SieMatic"
+							class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+							decoding="async" loading="lazy" src="./img/5.siematic.png" />
+					</div>
+					<div class="p-8 md:p-10 flex-grow">
+						<span
+							class="font-serif text-xs text-brand-golddark tracking-widest block mb-2 uppercase">Kitchen
+							Furniture</span>
+						<h3
+							class="font-serif text-2xl font-normal text-brand-textmain mb-4 tracking-wider">SieMatic</h3>
+						<!-- 서랍 타이틀 및 화살표 -->
+						<div
+							class="flex items-center justify-between font-sans font-medium text-xs text-brand-textsub pb-4 border-b border-brand-silver">
+							<span>독일 최고급 명품 주방 가구</span>
+							<svg
+								class="chevron-icon w-4 h-4 text-brand-golddark transform transition-transform duration-300 group-hover:text-brand-textmain shrink-0 ml-2"
+								fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"
+									stroke-width="1.5"></path>
+</svg>
+						</div>
+						<!-- 서랍 내용 -->
+						<div
+							class="brand-drawer-content grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
+							<div class="overflow-hidden">
+								<p
+									class="font-sans font-light text-brand-textsub text-xs leading-relaxed pt-4">
+									100년 전통의 독일 프리미엄 주방 브랜드. 정교한 건축적 미학과 혁신적 수납 시스템으로 주방을 단순한 요리 공간
+									그 이상의 예술적 갤러리로 승화시킵니다.</p>
+							</div>
+						</div>
+					</div>
+					<div class="px-8 md:px-10 pb-8 mt-auto">
+						<div class="pt-4 border-t border-brand-silver/50 text-right">
+							<span class="font-serif text-[11px] text-brand-silverdark italic">Germany</span>
+						</div>
+					</div>
+				</div>
+				<!-- Brand 2: Rimadesio -->
+				<div
+					class="brand-card bg-white flex flex-col justify-between transition-all duration-500 fade-up delay-100 overflow-hidden cursor-pointer group">
+					<div class="w-full h-48 bg-brand-silver overflow-hidden">
+						<img alt="Rimadesio"
+							class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+							decoding="async" loading="lazy" src="./img/6.rimadesio.png" />
+					</div>
+					<div class="p-8 md:p-10 flex-grow">
+						<span
+							class="font-serif text-xs text-brand-golddark tracking-widest block mb-2 uppercase">Space
+							&amp; Doors</span>
+						<h3
+							class="font-serif text-2xl font-normal text-brand-textmain mb-4 tracking-wider">Rimadesio</h3>
+						<div
+							class="flex items-center justify-between font-sans font-medium text-xs text-brand-textsub pb-4 border-b border-brand-silver">
+							<span>이탈리아 하이엔드 공간 가구</span>
+							<svg
+								class="chevron-icon w-4 h-4 text-brand-golddark transform transition-transform duration-300 group-hover:text-brand-textmain shrink-0 ml-2"
+								fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"
+									stroke-width="1.5"></path>
+</svg>
+						</div>
+						<div
+							class="brand-drawer-content grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
+							<div class="overflow-hidden">
+								<p
+									class="font-sans font-light text-brand-textsub text-xs leading-relaxed pt-4">
+									유리와 알루미늄을 다루는 미학의 정수. 투명한 감각과 극도의 미니멀리즘을 구현하는 슬라이딩 도어 및 드레스룸
+									시스템으로 탁 트인 공간감을 선사합니다.</p>
+							</div>
+						</div>
+					</div>
+					<div class="px-8 md:px-10 pb-8 mt-auto">
+						<div class="pt-4 border-t border-brand-silver/50 text-right">
+							<span class="font-serif text-[11px] text-brand-silverdark italic">Italy</span>
+						</div>
+					</div>
+				</div>
+				<!-- Brand 3: Gaggenau -->
+				<div
+					class="brand-card bg-white flex flex-col justify-between transition-all duration-500 fade-up delay-200 overflow-hidden cursor-pointer group">
+					<div class="w-full h-48 bg-brand-silver overflow-hidden">
+						<img alt="Gaggenau"
+							class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+							decoding="async" loading="lazy" src="./img/7.gaggenau.png" />
+					</div>
+					<div class="p-8 md:p-10 flex-grow">
+						<span
+							class="font-serif text-xs text-brand-golddark tracking-widest block mb-2 uppercase">Built-in
+							Appliance</span>
+						<h3
+							class="font-serif text-2xl font-normal text-brand-textmain mb-4 tracking-wider">Gaggenau</h3>
+						<div
+							class="flex items-center justify-between font-sans font-medium text-xs text-brand-textsub pb-4 border-b border-brand-silver">
+							<span>독일 프리미엄 빌트인 가전</span>
+							<svg
+								class="chevron-icon w-4 h-4 text-brand-golddark transform transition-transform duration-300 group-hover:text-brand-textmain shrink-0 ml-2"
+								fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"
+									stroke-width="1.5"></path>
+</svg>
+						</div>
+						<div
+							class="brand-drawer-content grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
+							<div class="overflow-hidden">
+								<p
+									class="font-sans font-light text-brand-textsub text-xs leading-relaxed pt-4">
+									330년이 넘는 세월 동안 이어져 온 장인 정신과 정교한 독일의 기술력이 조화를 이루어, 전 세계 리더들과
+									미식가들이 열망하는 최고급 키친 라이프와 최고 수준의 주거 가치를 완성합니다.</p>
+							</div>
+						</div>
+					</div>
+					<div class="px-8 md:px-10 pb-8 mt-auto">
+						<div class="pt-4 border-t border-brand-silver/50 text-right">
+							<span class="font-serif text-[11px] text-brand-silverdark italic">Germany</span>
+						</div>
+					</div>
+				</div>
+				<!-- Brand 4: Kohler -->
+				<div
+					class="brand-card bg-white flex flex-col justify-between transition-all duration-500 fade-up delay-300 overflow-hidden cursor-pointer group">
+					<div class="w-full h-48 bg-brand-silver overflow-hidden">
+						<img alt="Kohler"
+							class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+							decoding="async" loading="lazy" src="./img/8.kohler.png" />
+					</div>
+					<div class="p-8 md:p-10 flex-grow">
+						<span
+							class="font-serif text-xs text-brand-golddark tracking-widest block mb-2 uppercase">Luxury
+							Bath</span>
+						<h3
+							class="font-serif text-2xl font-normal text-brand-textmain mb-4 tracking-wider">Kohler</h3>
+						<div
+							class="flex items-center justify-between font-sans font-medium text-xs text-brand-textsub pb-4 border-b border-brand-silver">
+							<span>글로벌 럭셔리 욕실 브랜드</span>
+							<svg
+								class="chevron-icon w-4 h-4 text-brand-golddark transform transition-transform duration-300 group-hover:text-brand-textmain shrink-0 ml-2"
+								fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"
+									stroke-width="1.5"></path>
+</svg>
+						</div>
+						<div
+							class="brand-drawer-content grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-in-out">
+							<div class="overflow-hidden">
+								<p
+									class="font-sans font-light text-brand-textsub text-xs leading-relaxed pt-4">
+									150년간 전 세계 5성급 호텔과 VVIP 주거지를 채워온 미국의 대표적 럭셔리 욕실/수전 브랜드. 우아한 선과
+									독보적 기술력으로 스파 같은 휴식을 완성합니다.</p>
+							</div>
+						</div>
+					</div>
+					<div class="px-8 md:px-10 pb-8 mt-auto">
+						<div class="pt-4 border-t border-brand-silver/50 text-right">
+							<span class="font-serif text-[11px] text-brand-silverdark italic">USA</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- 스크립트: 카드 전체 클릭 시 서랍 개폐 -->
+	<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const cards = document.querySelectorAll('.brand-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const content = card.querySelector('.brand-drawer-content');
+                const icon = card.querySelector('.chevron-icon');
+                const isOpen = content.classList.contains('grid-rows-[1fr]');
+                if (isOpen) {
+                    content.classList.remove('grid-rows-[1fr]', 'opacity-100');
+                    content.classList.add('grid-rows-[0fr]', 'opacity-0');
+                    if (icon) icon.classList.remove('rotate-180');
+                } else {
+                    content.classList.remove('grid-rows-[0fr]', 'opacity-0');
+                    content.classList.add('grid-rows-[1fr]', 'opacity-100');
+                    if (icon) icon.classList.add('rotate-180');
+                }
+            });
+        });
+    });
+</script>
+	<section class="py-20 md:py-32 bg-white" id="amenities">
+		<div class="max-w-7xl mx-auto px-6 md:px-12">
+			<!-- 갤러리 타이틀 -->
+			<div class="text-center mb-12 md:mb-20 fade-up">
+				<p
+					class="font-sans text-xs tracking-[0.3em] text-brand-golddark uppercase mb-4">In-Complex
+					Amenities</p>
+				<h2 class="font-serif text-3xl md:text-4xl font-light">완벽한 일상을
+					위한 컬렉션</h2>
+			</div>
+			<!-- 갤러리형 배치 -->
+			<div class="amenity-editorial-grid">
+				<!-- 피트니스 -->
+				<div class="fade-up">
+					<div
+						class="aspect-square bg-brand-silver mb-8 overflow-hidden group">
+						<img alt="피트니스 센터"
+							class="w-full h-full object-cover transition duration-700 group-hover:scale-105 opacity-90"
+							decoding="async" loading="lazy" src="./img/2.fitness.png" />
+					</div>
+					<h3 class="font-serif text-xl mb-3 font-light text-brand-textmain">하이엔드
+						피트니스 &amp; 웰니스</h3>
+					<div class="hairline mb-4"></div>
+					<p
+						class="font-sans font-light text-brand-textsub text-sm leading-relaxed">
+						660평 규모의 최고급 명품 기구가 배치된 대형 피트니스 센터. PT, 스크린 골프, 사우나 등 입주민을 위한 프라이빗
+						웰니스 인프라가 몸과 마음의 평온을 선사합니다.</p>
+				</div>
+				<!-- 메디컬 -->
+				<div class="fade-up delay-100 md:mt-16">
+					<div
+						class="aspect-square bg-brand-silver mb-8 overflow-hidden group">
+						<img alt="단지 내 의료시설"
+							class="w-full h-full object-cover transition duration-700 group-hover:scale-105 opacity-90"
+							decoding="async" loading="lazy" src="./img/3.medical.png" />
+					</div>
+					<h3 class="font-serif text-xl mb-3 font-light text-brand-textmain">단지
+						내 전문 메디컬 클리닉</h3>
+					<div class="hairline mb-4"></div>
+					<p
+						class="font-sans font-light text-brand-textsub text-sm leading-relaxed">
+						주거 공간 안에서 누리는 최상급 의료 서비스. 단지 내에 건강검진이 가능한 프리미엄 병원과 클리닉이 입점하여 멀리 나갈
+						필요 없는 안심 라이프를 제공합니다.</p>
+				</div>
+				<!-- 파노라마 조망 -->
+				<div class="fade-up delay-200">
+					<div
+						class="aspect-square bg-brand-silver mb-8 overflow-hidden group">
+						<img alt="파노라마 시티 뷰"
+							class="w-full h-full object-cover transition duration-700 group-hover:scale-105 opacity-90"
+							decoding="async" loading="lazy" src="./img/4.home.jpg" />
+					</div>
+					<h3 class="font-serif text-xl mb-3 font-light text-brand-textmain">파노라마
+						시티 조망</h3>
+					<div class="hairline mb-4"></div>
+					<p
+						class="font-sans font-light text-brand-textsub text-sm leading-relaxed">
+						탁 트인 도심 전경과 아름다운 야경을 한눈에 담는 시그니처 파노라마 뷰. 매 순간 변화하는 시간과 계절의 아름다움을
+						거실 속 프라이빗 한 작품으로 누립니다.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+	<section class="py-20 md:py-32 bg-brand-bg" id="investment">
+		<div class="max-w-7xl mx-auto px-6 md:px-12">
+			<div class="text-center mb-12 md:mb-20 fade-up">
+				<p
+					class="font-sans text-xs tracking-[0.3em] text-brand-golddark uppercase mb-4">Investment
+					Value</p>
+				<h2 class="font-serif text-3xl md:text-4xl font-light">변하지 않는
+					4가지 가치</h2>
+			</div>
+			<!-- 2x2 심플 그리드 -->
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-brand-silver">
+				<!-- Value 1 (대기업 호재 반영) -->
+				<div class="bg-brand-bg p-12 md:p-16 fade-up">
+					<p class="font-serif text-brand-golddark text-lg italic mb-4">Value
+						I.</p>
+					<h3 class="font-serif text-2xl font-light mb-6">대기업 사옥 입주 및 미래
+						비전</h3>
+					<p
+						class="font-sans font-light text-brand-textsub text-sm leading-loose">
+						언주역 일대 주요 대기업 사옥 입주 및 인프라 확충 호재. 기업 임원 및 고소득 전문직의 탄탄한 배후 수요와 함께 향후
+						주거 수요를 살펴볼 수 있는 입지입니다.</p>
+				</div>
+				<!-- Value 2 -->
+				<div class="bg-brand-bg p-12 md:p-16 fade-up delay-100">
+					<p class="font-serif text-brand-golddark text-lg italic mb-4">Value
+						II.</p>
+					<h3 class="font-serif text-2xl font-light mb-6">대체 불가한 하이엔드 수요</h3>
+					<p
+						class="font-sans font-light text-brand-textsub text-sm leading-loose">
+						테헤란로 업무지구의 CEO, 대형 병원 의료진 등 강남 최상위 계층의 탄탄한 배후 수요를 고려할 수 있는 프리미엄 주거
+						상품입니다.</p>
+				</div>
+				<!-- Value 3 -->
+				<div class="bg-brand-bg p-12 md:p-16 fade-up">
+					<p class="font-serif text-brand-golddark text-lg italic mb-4">Value
+						III.</p>
+					<h3 class="font-serif text-2xl font-light mb-6">강남 중심권 지가 상승</h3>
+					<p
+						class="font-sans font-light text-brand-textsub text-sm leading-loose">
+						역삼동, 언주역 일대의 풍부한 인프라와 지속적인 주변 환경 개선으로 장기적인 입지 가치를 판단하는 요소입니다.</p>
+				</div>
+				<!-- Value 4 -->
+				<div class="bg-brand-bg p-12 md:p-16 fade-up delay-100">
+					<p class="font-serif text-brand-golddark text-lg italic mb-4">Value
+						IV.</p>
+					<h3 class="font-serif text-2xl font-light mb-6">원스톱 라이프 프리미엄</h3>
+					<p
+						class="font-sans font-light text-brand-textsub text-sm leading-loose">
+						피트니스, 병원, 상업시설을 모두 단지 내에 품은 원스톱 슬세권. 삶의 질을 높이는 독보적 설계가 곧 높은 자산 가치로
+						직결됩니다.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- ================= UN-LIST PRIVATE COLLECTION SECTION ================= -->
+	<section
+		class="py-12 md:py-20 bg-[#0D0D0D] text-white relative overflow-hidden"
+		id="about-unlist">
+		<!-- 은은하게 스며드는 배경 광원 -->
+		<div
+			class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] bg-[#C5A880]/5 blur-[140px] rounded-full pointer-events-none"></div>
+		<div class="max-w-6xl mx-auto px-6 md:px-12 relative z-10">
+			<div
+				class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+				<!-- 왼쪽: 로고 이미지 (외곽 박스 제거) -->
+				<div class="lg:col-span-5 fade-up flex flex-col items-center">
+					<div class="w-full max-w-[220px] sm:max-w-[260px] mb-4">
+						<img alt="UN-LIST Logo"
+							class="w-full h-auto object-cover rounded-xl shadow-2xl opacity-90 hover:opacity-100 transition-opacity duration-300"
+							decoding="async" loading="lazy" src="./img/logo.jpg" />
+					</div>
+					<p
+						class="font-serif text-[11px] tracking-[0.3em] text-[#C5A880] uppercase font-light text-center">
+						Private Off-Market Real Estate</p>
+				</div>
+				<!-- 오른쪽: 본문 및 핵심 포인트 -->
+				<div class="lg:col-span-7 fade-up delay-200 text-left">
+					<p
+						class="font-sans text-xs tracking-[0.25em] text-[#C5A880] uppercase mb-3">
+						Exclusive Selection</p>
+					<h2
+						class="font-serif text-2xl sm:text-3xl md:text-4xl leading-tight font-light mb-4 text-neutral-100">
+						일반 리스트에서 찾을 수 없는,<br /> <span class="text-[#C5A880] font-normal">당신만을
+							위한 비공개 하이엔드</span>
+					</h2>
+					<p
+						class="font-sans font-light text-neutral-300 text-sm md:text-base leading-relaxed mb-8">
+						<strong>UN-LIST</strong>는 철저히 보안이 유지되는 비공개(Off-Market) 채널을 통해서만
+						안내됩니다. 대중에게 공개되지 않은 파격적인 가격 조건으로 하이엔드 주거 자산의 가치를 선점하세요.
+					</p>
+					<!-- 3가지 핵심 포인트 (얇은 구분선으로 연결) -->
+					<div
+						class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-white/15">
+						<div>
+							<h4
+								class="font-serif text-[#C5A880] text-sm sm:text-base font-medium mb-1">Off-Market
+								Selection</h4>
+							<p
+								class="font-sans text-xs text-neutral-400 font-light leading-snug">비공개
+								매물 큐레이션</p>
+						</div>
+						<div>
+							<h4
+								class="font-serif text-[#C5A880] text-sm sm:text-base font-medium mb-1">Unmatched
+								Price</h4>
+							<p
+								class="font-sans text-xs text-neutral-400 font-light leading-snug">매물별
+								공급 조건 검토</p>
+						</div>
+						<div>
+							<h4
+								class="font-serif text-[#C5A880] text-sm sm:text-base font-medium mb-1">Strict
+								Confidential</h4>
+							<p
+								class="font-sans text-xs text-neutral-400 font-light leading-snug">1:1
+								프라이빗 보안 큐레이션</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- WHY UN-LIST SECTION (왜 UN-LIST에 맡겨야 하는가) -->
+	<section class="py-16 md:py-28 bg-brand-bg relative overflow-hidden"
+		id="why-unlist">
+		<div class="max-w-5xl mx-auto px-6 md:px-12">
+			<!-- 헤더 영역 (여백 축소) -->
+			<div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 fade-up">
+				<p
+					class="font-serif text-xs tracking-[0.3em] text-brand-golddark uppercase mb-3 font-semibold">
+					Why Choose UN-LIST</p>
+				<h2
+					class="font-serif text-2xl sm:text-3xl md:text-4xl font-light leading-tight text-brand-textmain mb-4">
+					왜 자산 거래를 <br /> <span class="font-normal text-[#8C7355]">UN-LIST에
+						맡겨야 하는가</span>
+				</h2>
+				<div class="w-12 h-[1px] bg-brand-gold/60 mx-auto mb-4"></div>
+				<p
+					class="font-sans font-light text-brand-textsub text-xs sm:text-sm leading-relaxed">
+					프라이빗 부동산 자산 매매는 일반 중개와 달라야 합니다.<br class="hidden sm:inline" /> 보안부터
+					가치 브랜딩, VVIP 네트워크 매칭까지 오직 UN-LIST만의 차별화된 시스템을 제공합니다.
+				</p>
+			</div>
+			<!-- 법률·세무·금융 원스톱 케어 시각화 섹션 -->
+			<div
+				class="py-10 px-6 sm:px-8 bg-brand-bg/50 rounded-2xl border border-brand-silver/80 fade-up">
+				<!-- 상단 헤더: 원스톱 강조 -->
+				<div class="text-center mb-10">
+					<span
+						class="inline-block px-3 py-1 bg-brand-silver/60 rounded-full text-[11px] font-sans tracking-widest text-brand-golddark uppercase mb-3">
+						One-Stop Solution </span>
+					<h3
+						class="font-serif text-xl sm:text-2xl font-normal text-brand-textmain">
+						1:1 원스톱 솔루션</h3>
+				</div>
+				<!-- 3대 시각화 프로세스 카드 (법률 / 세무 / 금융) -->
+				<div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 relative">
+					<!-- 1. 법률 (Legal) -->
+					<div
+						class="bg-white p-6 sm:p-8 rounded-xl border border-brand-silver/60 text-center flex flex-col items-center hover:shadow-sm transition-all">
+						<div
+							class="w-12 h-12 rounded-full bg-brand-silver/40 flex items-center justify-center text-brand-golddark mb-4">
+							<i class="fa-solid fa-scale-balanced text-lg"></i>
+						</div>
+						<span
+							class="font-serif text-[10px] tracking-widest text-brand-golddark uppercase mb-1">Legal</span>
+						<h4
+							class="font-serif text-base font-medium text-brand-textmain mb-2">법률
+							자문</h4>
+						<p
+							class="font-sans font-light text-brand-textsub text-xs leading-relaxed">
+							권리관계 분석 및 계약 리스크 검토</p>
+					</div>
+					<!-- 2. 세무 (Tax) -->
+					<div
+						class="bg-white p-6 sm:p-8 rounded-xl border border-brand-silver/60 text-center flex flex-col items-center hover:shadow-sm transition-all">
+						<div
+							class="w-12 h-12 rounded-full bg-brand-silver/40 flex items-center justify-center text-brand-golddark mb-4">
+							<i class="fa-solid fa-receipt text-lg"></i>
+						</div>
+						<span
+							class="font-serif text-[10px] tracking-widest text-brand-golddark uppercase mb-1">Tax</span>
+						<h4
+							class="font-serif text-base font-medium text-brand-textmain mb-2">세무
+							전략</h4>
+						<p
+							class="font-sans font-light text-brand-textsub text-xs leading-relaxed">
+							양도·증여·상속 맞춤형 최적 절세 설계</p>
+					</div>
+					<!-- 3. 금융 (Finance) -->
+					<div
+						class="bg-white p-6 sm:p-8 rounded-xl border border-brand-silver/60 text-center flex flex-col items-center hover:shadow-sm transition-all">
+						<div
+							class="w-12 h-12 rounded-full bg-brand-silver/40 flex items-center justify-center text-brand-golddark mb-4">
+							<i class="fa-solid fa-building-columns text-lg"></i>
+						</div>
+						<span
+							class="font-serif text-[10px] tracking-widest text-brand-golddark uppercase mb-1">Finance</span>
+						<h4
+							class="font-serif text-base font-medium text-brand-textmain mb-2">금융
+							솔루션</h4>
+						<p
+							class="font-sans font-light text-brand-textsub text-xs leading-relaxed">
+							자금 조달 구조화 및 대출 실행 모니터링</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<footer class="bg-white border-t border-brand-silver py-12">
+		<div
+			class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
+			<div>
+				<a
+					class="font-serif text-lg tracking-widest text-brand-textmain mb-2 block"
+					href="#heritage"> UN-LIST <!-- <span class="font-sans font-light text-xs text-brand-textsub">EDITION</span> -->
+				</a>
+				<p class="font-sans text-[11px] text-brand-silverdark font-light">
+					본 사이트의 내용 및 이미지는 소비자의 이해를 돕기 위한 것으로 실제와 차이가 있을 수 있습니다.</p>
+			</div>
+		</div>
+	</footer>
+	<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 모바일 메뉴 토글
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            const desktop = window.matchMedia('(min-width: 1024px)');
+            function setMenu(open) {
+                open = open && !desktop.matches;
+                mobileMenu.hidden = !open;
+                mobileMenu.classList.toggle('hidden', !open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+                menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+                menuIcon.classList.toggle('fa-bars', !open);
+                menuIcon.classList.toggle('fa-xmark', open);
+            }
+            setMenu(false);
+            menuBtn.addEventListener('click', () => setMenu(mobileMenu.hidden));
+            mobileLinks.forEach(link => link.addEventListener('click', () => setMenu(false)));
+            desktop.addEventListener('change', () => setMenu(false));
+            document.addEventListener('keydown', e => { if(e.key === 'Escape' && !mobileMenu.hidden) { setMenu(false); menuBtn.focus(); } });
+            document.addEventListener('click', e => { if (!mobileMenu.hidden && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false); });
+            // 2. 부드러운 스크롤 (앵커 이동)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        const headerOffset = 80;
+                        const elementPosition = targetEl.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            // 3. 스크롤 페이드 인 애니메이션 (Intersection Observer)
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -10% 0px',
+                threshold: 0.1
+            };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            const fadeElements = document.querySelectorAll('.fade-up');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+	<script>/* 매물 추가 및 수정: 아래 배열만 편집 */
+// 실제 매물 정보는 상품 유형별로 수정하세요.
+const makeUnit=(n,prefix)=>({name:'매물 0'+n,image:`./img/floorplan-${prefix}-0${n}.png`,type:'등록 예정',area:'등록 예정',supply:'등록 예정',layout:'등록 예정',floor:'등록 예정',direction:'등록 예정',price:'등록 예정',land:'등록 예정'});
+const categories=[
+ {name:'아파트 (도시형)',english:'APARTMENT',units:[1,2,3,4].map(n=>makeUnit(n,'apt'))},
+ {name:'오피스텔',english:'OFFICETEL',units:[1].map(n=>makeUnit(n,'office'))}
+];
+let units=[];
+const categoryTabs=document.getElementById('category-tabs');
+const tabs=document.getElementById('unit-tabs'), image=document.getElementById('plan-image'), empty=document.getElementById('plan-empty'), zoom=document.getElementById('plan-zoom'), dialog=document.getElementById('plan-dialog');
+function selectUnit(i){const u=units[i]; [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));document.getElementById('unit-name').textContent=u.name;const dl=document.getElementById('unit-spec');dl.replaceChildren();for(const [label,key] of [['타입','type'],['전용면적','area'],['공급면적','supply'],['구조','layout'],['층','floor'],['향','direction'],['대지지분','land'],['매매가','price']]){const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=u[key];row.append(dt,dd);dl.append(row);}image.hidden=true;zoom.hidden=true;empty.hidden=false;image.onload=()=>{image.hidden=false;zoom.hidden=false;empty.hidden=true};image.onerror=()=>{image.hidden=true;zoom.hidden=true;empty.hidden=false};image.src=u.image;}
+function selectCategory(index){
+ const category=categories[index]; units=category.units;
+ [...categoryTabs.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+ tabs.replaceChildren();
+ tabs.hidden=units.length===1; tabs.style.display=units.length===1?'none':'';
+ units.forEach((u,i)=>{const b=document.createElement('button');b.type='button';const thumb=document.createElement('img');thumb.alt='';thumb.loading='lazy';thumb.onerror=()=>thumb.hidden=true;thumb.src=u.image;const label=document.createElement('span');label.textContent=u.name;b.append(thumb,label);b.onclick=()=>selectUnit(i);tabs.append(b)});
+ selectUnit(0);
+}
+categories.forEach((category,i)=>{const b=document.createElement('button');b.type='button';const en=document.createElement('small'),ko=document.createElement('strong');en.textContent=category.english;ko.textContent=category.name;const count=document.createElement('span');count.className='unit-count';count.textContent=category.units.length+'개 매물';b.append(en,ko,count);b.onclick=()=>selectCategory(i);categoryTabs.append(b)});
+selectCategory(0);
+zoom.onclick=()=>{document.getElementById('plan-large').src=image.src;dialog.showModal()};document.getElementById('plan-close').onclick=()=>dialog.close();</script>
+	<script>
+(()=>{const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});function update(){const a=Number($('land-area').value),p=Number($('land-price').value),sale=Number($('sale-price').value),v=a*p,f=Number($('future-price').value);$('land-price-out').textContent=p.toFixed(1)+'억 원';$('land-result').textContent=fmt(v)+'억 원';$('land-ratio').textContent=sale>0?fmt(v/sale*100)+'%':'—';$('future-out').textContent=f.toFixed(1)+'억 원';$('scenario-rows').replaceChildren(...[2,3,4,7].map(n=>{const d=document.createElement('div'),delta=(f-3)*n;d.className='scenario-row'+(n>=4?' own':'');d.innerHTML=`<div><span>${n>=4?'원에디션':'비교 예시'} ${n}평</span><strong>${delta>0?'+':''}${fmt(delta)}억</strong></div><div class="scenario-track"><i style="width:${Math.abs(delta)/21*100}%"></i></div><small>${fmt(n*3)}억 → ${fmt(n*f)}억</small>`;return d}));}['land-area','land-price','sale-price','future-price'].forEach(id=>$(id).addEventListener('input',update));update();const header=document.querySelector('header');function scroll(){header.classList.toggle('compact',window.scrollY>50);const sections=[...document.querySelectorAll('section[id]')];let active=sections[0];for(const sec of sections)if(sec.getBoundingClientRect().top<=150)active=sec;document.querySelectorAll('.editorial-nav').forEach(a=>a.classList.toggle('active',a.hash==='#'+active.id));}window.addEventListener('scroll',scroll,{passive:true});scroll();})();
+</script>
+</body>
+</html>
