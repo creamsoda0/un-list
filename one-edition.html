@@ -929,7 +929,7 @@ header .desktop-nav {
 					<p
 						class="font-sans text-xs tracking-[0.3em] text-brand-golddark uppercase mb-6">Heritage</p>
 					<h1 class="font-serif hero-title font-light mb-8">
-						강남의 중심.<br />입지의 가치.
+						강남의 중심.<br />공간 그 이상의 가치.
 					</h1>
 					<div class="hairline mb-8 w-12"></div>
 					<p
@@ -1166,15 +1166,15 @@ header .desktop-nav {
 							value="4">4평</option>
 						<option value="7">7평</option></select><label for="land-price">토지 평당
 						단가 가정 <output id="land-price-out">3.0억 원</output>
-					</label><input id="land-price" max="5" min="1" step="0.1" type="range"
+					</label><input id="land-price" max="5" min="2.5" step="0.1" type="range"
 						value="3" /><label for="sale-price">매입 가격 예시 (억 원)</label><input
-						id="sale-price" min="0.1" step="0.1" type="number" value="12" />
+						id="sale-price" min="0.1" step="0.1" type="number" value="8" />
 					<div aria-live="polite" class="land-results">
 						<div>
 							<small>단순 환산 토지 가치</small><strong id="land-result">12억 원</strong>
 						</div>
 						<div>
-							<small>매입가 대비 환산액</small><strong id="land-ratio">100%</strong>
+							<small>매입가 대비 환산액</small><strong id="land-ratio">150%</strong>
 						</div>
 					</div>
 					<p class="land-note">실제 매물 가격이 아닌 계산 예시입니다.</p>
@@ -1184,8 +1184,8 @@ header .desktop-nav {
 					<h3>토지 단가 변동 시뮬레이션</h3>
 					<p class="land-muted">기준 단가: 평당 3억 원 (가정)</p>
 					<label for="future-price">변동 후 단가 <output id="future-out">4.0억
-							원</output></label><input id="future-price" max="6" min="1" step="0.1" type="range"
-						value="4" />
+							원</output></label><input id="future-price" max="6" min="2.5" step="0.1"
+						type="range" value="4" />
 					<div aria-live="polite" id="scenario-rows"></div>
 					<p class="land-note">단가 상승·하락에 따른 지분 환산액의 차이입니다.</p>
 				</article>
@@ -1816,7 +1816,7 @@ categories.forEach((category,i)=>{const b=document.createElement('button');b.typ
 selectCategory(0);
 zoom.onclick=()=>{document.getElementById('plan-large').src=image.src;dialog.showModal()};document.getElementById('plan-close').onclick=()=>dialog.close();</script>
 	<script>
-(()=>{const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});function update(){const a=Number($('land-area').value),p=Number($('land-price').value),sale=Number($('sale-price').value),v=a*p,f=Number($('future-price').value);$('land-price-out').textContent=p.toFixed(1)+'억 원';$('land-result').textContent=fmt(v)+'억 원';$('land-ratio').textContent=sale>0?fmt(v/sale*100)+'%':'—';$('future-out').textContent=f.toFixed(1)+'억 원';$('scenario-rows').replaceChildren(...[2,3,4,7].map(n=>{const d=document.createElement('div'),delta=(f-3)*n;d.className='scenario-row'+(n>=4?' own':'');d.innerHTML=`<div><span>${n>=4?'원에디션':'비교 예시'} ${n}평</span><strong>${delta>0?'+':''}${fmt(delta)}억</strong></div><div class="scenario-track"><i style="width:${Math.abs(delta)/21*100}%"></i></div><small>${fmt(n*3)}억 → ${fmt(n*f)}억</small>`;return d}));}['land-area','land-price','sale-price','future-price'].forEach(id=>$(id).addEventListener('input',update));update();const header=document.querySelector('header');function scroll(){header.classList.toggle('compact',window.scrollY>50);const sections=[...document.querySelectorAll('section[id]')];let active=sections[0];for(const sec of sections)if(sec.getBoundingClientRect().top<=150)active=sec;document.querySelectorAll('.editorial-nav').forEach(a=>a.classList.toggle('active',a.hash==='#'+active.id));}window.addEventListener('scroll',scroll,{passive:true});scroll();})();
+(()=>{const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2});function update(){const a=Number($('land-area').value),p=Number($('land-price').value),sale=Number($('sale-price').value),v=a*p,f=Number($('future-price').value);$('land-price-out').textContent=p.toFixed(1)+'억 원';$('land-result').textContent=fmt(v)+'억 원';$('land-ratio').textContent=sale>0?fmt(v/sale*100)+'%':'—';$('future-out').textContent=f.toFixed(1)+'억 원';$('scenario-rows').replaceChildren(...[2,3,4,7].map(n=>{const d=document.createElement('div'),delta=(f-3)*n;d.className='scenario-row'+(n>=4?' own':'');d.innerHTML=`<div><span>${n>=4?'원에디션':'비교 예시'} ${n}평</span><strong>${delta>0?'+':''}${fmt(delta)}억</strong></div><div class="scenario-track"><i style="width:${Math.abs(delta)/21*100}%"></i></div><small>${fmt(n*3)}억 → ${fmt(n*f)}억</small>`;return d}));}$('land-area').addEventListener('change',()=>{$('sale-price').value=$('land-area').value==='7'?'13':'8';update();});['land-price','sale-price','future-price'].forEach(id=>$(id).addEventListener('input',update));update();const header=document.querySelector('header');function scroll(){header.classList.toggle('compact',window.scrollY>50);const sections=[...document.querySelectorAll('section[id]')];let active=sections[0];for(const sec of sections)if(sec.getBoundingClientRect().top<=150)active=sec;document.querySelectorAll('.editorial-nav').forEach(a=>a.classList.toggle('active',a.hash==='#'+active.id));}window.addEventListener('scroll',scroll,{passive:true});scroll();})();
 </script>
 </body>
 </html>
